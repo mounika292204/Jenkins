@@ -1,0 +1,34 @@
+Create CICD Pipeline to Deploy the Maven Web Application in Tomcat Server 
+
+1  apt update
+    2  sudo apt update
+    3  sudo apt install openjdk-21-jdk -y
+    4  sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc   https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+    5  echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]"   https://pkg.jenkins.io/debian-stable binary/ | sudo tee   /etc/apt/sources.list.d/jenkins.list > /dev/null
+    6  sudo apt update
+    7  sudo apt install jenkins
+    8  sudo update-altrenatives --config java
+    9  sudo update-alternatives --config java
+   10  ll
+   11  vi .bashrc
+   12  echo $JAVA_HOME
+   13  source .bashrc
+   14  echo $JAVA_HOME
+   15  systemctl enable jenkins
+   16  systemctl start jenkins
+   17  cat /var/lib/jenkins/secrets/initialAdminPassword
+   18  systemctl start jenkins
+   19  cd /opt
+   20  wget https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.115/bin/apache-tomcat-9.0.115.tar.gz
+   21  tar -xvzf apache-tomcat-9.0.115.tar.gz
+   22  ls
+   23  mv apache-tomcat-9.0.115 tomcat
+   24  ls
+   25  chmod -R jenkins:jenkins /opt/tomcat/webapps
+   26  sudo chown -R jenkins:jenkins /opt/tomcat/webapps
+   27  cd tomcat
+   28  ls
+   29  cd conf
+   30  ls
+   31  vi server.xml
+   32  cd ..
